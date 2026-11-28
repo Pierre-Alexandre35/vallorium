@@ -84,7 +84,7 @@ jobs:
 
   deploy-frontend:
     name: Deploy frontend
-    needs: create-tag
+    needs: [create-tag, deploy-backend]
     uses: ./.github/workflows/deploy-front.yml
     with:
       release_version: ${{ needs.create-tag.outputs.version }}
