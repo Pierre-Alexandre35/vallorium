@@ -60,6 +60,11 @@ resource "google_compute_instance" "postgres" {
 
   lifecycle {
     prevent_destroy = true
+
+    # The VM was created with `metadata_startup_script`, which forces
+    # replacement when removed. Ignoring it lets the move to
+    # `metadata.startup-script` apply in place.
+    ignore_changes = [metadata_startup_script]
   }
 }
 
